@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paid summer 2027 courses — all-in cost in INR</title>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --paper: #fffcf8;
+    --ink: #1c1917;
+    --muted: #57534e;
+    --line: #e7e0d6;
+    --accent: #0f4c4c;
+    --accent-soft: #e6f1f0;
+    --gold: #7c4a12;
+    --gold-bg: #f8efe3;
+    --est: #9a3412;
+    --est-bg: #fff1e8;
+    --ok: #14532d;
+    --ok-bg: #eaf5ec;
+    --warn: #7c2d12;
+    --shadow: 0 1px 2px rgba(28,25,23,.06), 0 8px 24px rgba(28,25,23,.06);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 17px;
+  }
+  header {
+    background: var(--accent);
+    color: #f8faf9;
+    padding: 2.2rem 1.25rem 2rem;
+  }
+  header .wrap, main, footer { max-width: 920px; margin: 0 auto; }
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    margin: 0 0 .6rem;
+  }
+  header p { margin: 0; color: #d7e6e5; max-width: 42rem; }
+  header .meta { margin-top: .85rem; font-size: .92rem; color: #b9d0cf; }
+  main { padding: 1.25rem 1.25rem 3rem; }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    margin: 2rem 0 .8rem;
+  }
+  a { color: var(--accent); }
+  a:hover { text-decoration-thickness: 2px; }
+  .grid-2 {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 760px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .box, .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .box { padding: 1.15rem 1.2rem 1.2rem; }
+  .picks { border-left: 5px solid var(--accent); background: #f3f8f7; }
+  .picks h2 { margin-top: 0; }
+  .picks ol { margin: 0; padding-left: 1.2rem; }
+  .picks li { margin: .45rem 0; }
+  .rates dt { font-weight: 650; margin-top: .45rem; }
+  .rates dd { margin: 0 0 .2rem; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 1rem; }
+  .tag {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 650;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    padding: .12rem .45rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .tag.off { background: var(--ok-bg); color: var(--ok); }
+  .tag.est { background: var(--est-bg); color: var(--est); }
+  .tag.y26 { background: #eef2ff; color: #3730a3; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: .65rem .55rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  #summary th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+  #summary th.sortable:hover { color: var(--accent); }
+  #summary th.sortable::after { content: " ↕"; font-weight: 400; opacity: .45; }
+  #summary th.asc::after { content: " ↑"; opacity: 1; }
+  #summary th.desc::after { content: " ↓"; opacity: 1; }
+  #summary tbody tr:hover { background: var(--accent-soft); }
+  #summary td a { font-weight: 650; text-decoration: none; }
+  #summary td a:hover { text-decoration: underline; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 650; }
+  .cards { display: grid; gap: 1.15rem; }
+  .card { padding: 0; overflow: hidden; }
+  .card header.ch {
+    background: transparent;
+    color: inherit;
+    padding: 1.15rem 1.2rem .7rem;
+  }
+  .card h3 { margin: 0 0 .25rem; font-size: 1.25rem; font-family: Georgia, serif; }
+  .card h3 a { color: var(--ink); text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .where { color: var(--muted); margin: 0 0 .7rem; }
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .35rem .8rem;
+    margin: 0;
+    padding: 0 1.2rem .4rem;
+    font-size: .95rem;
+  }
+  @media (min-width: 600px) { .facts { grid-template-columns: 1fr 1fr 1fr; } }
+  .facts div { background: #f4f0ea; border-radius: 10px; padding: .45rem .6rem; }
+  .facts dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+  .notes { padding: .2rem 1.2rem 0; color: var(--muted); font-size: .95rem; }
+  .notes p { margin: .4rem 0 .7rem; }
+  .card .table-wrap { padding: 0 1.2rem; }
+  .cost td:nth-child(2), .cost th:nth-child(2) { text-align: right; }
+  .cost td:nth-child(3) { white-space: nowrap; }
+  .total {
+    margin: .85rem 1.2rem 1.2rem;
+    background: var(--gold-bg);
+    color: var(--gold);
+    border-radius: 12px;
+    padding: .85rem 1rem;
+    font-size: 1.15rem;
+  }
+  .total strong { font-size: 1.35rem; }
+  .caveats { color: var(--muted); }
+  .caveats li { margin: .35rem 0; }
+  footer { padding: 0 1.25rem 2.5rem; color: var(--muted); font-size: .9rem; }
+  .jump { margin: 0 0 1rem; font-size: .95rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Paid summer 2027 courses, all-in in rupees</h1>
+    <p>What it would actually cost Shubh to attend each paid programme: course fees, stay, meals, visa, Delhi return flights and the usual extras. Nothing has been applied to.</p>
+    <p class="meta">Compiled 3 Dec 2026. Totals in Indian rupees. Times in IST. Estimates are marked.</p>
+  </div>
+</header>
+<main>
+
+<section class="picks box" id="picks">
+  <h2>My picks</h2>
+  <ol>
+    <li><strong>KCL or UCL</strong> are the best value if he wants transferable credit. King’s is about <strong>₹5.7–6.8 lakh</strong> all-in; UCL Machine Learning is about <strong>₹6.8–9.5 lakh</strong> and sits in a stronger CS department.</li>
+    <li><strong>Berkeley</strong> is the sensible US choice for a top CS transcript, at about <strong>₹10.5–11.5 lakh</strong> for a visa-eligible 6-unit Session C load (meals are in the hall rate).</li>
+    <li><strong>Stanford</strong> if budget does not matter: about <strong>₹19.2–23.2 lakh</strong> for 8 residential units, the highest-ranked CS option here.</li>
+    <li>A <strong>funded research placement</strong> (ETH, CERN openlab, Aalto) still beats every paid course on this page for a master’s application.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Cheapest to most expensive</h2>
+  <p class="jump">Click a column heading to sort. Tap a name to jump to the breakdown. Ranges are all-in, low to high.</p>
+  <div class="box table-wrap">
+    <table id="summary">
+      <thead>
+        <tr>
+          <th class="sortable" data-type="text">Programme</th>
+          <th class="sortable" data-type="text">Where</th>
+          <th class="sortable" data-type="num">All-in, low (₹)</th>
+          <th class="sortable desc" data-type="num">All-in range</th>
+          <th>Credits</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-low="24228" data-high="60000">
+          <td><a href="#oxml-online">OxML online</a></td>
+          <td>Online</td>
+          <td class="num">24,228</td>
+          <td class="num">₹0.24–0.60 lakh</td>
+          <td>None</td>
+        </tr>
+        <tr data-low="210000" data-high="430000">
+          <td><a href="#oxml-oxford">OxML in person</a></td>
+          <td>Oxford, UK</td>
+          <td class="num">2,10,000</td>
+          <td class="num">₹2.1–4.3 lakh</td>
+          <td>None</td>
+        </tr>
+        <tr data-low="290000" data-high="400000">
+          <td><a href="#lmu">LMU Munich AI &amp; ML</a></td>
+          <td>Munich, Germany</td>
+          <td class="num">2,90,000</td>
+          <td class="num">₹2.9–4.0 lakh</td>
+          <td>6 ECTS</td>
+        </tr>
+        <tr data-low="570000" data-high="680000">
+          <td><a href="#kcl">KCL AI</a></td>
+          <td>London, UK</td>
+          <td class="num">5,70,000</td>
+          <td class="num">₹5.7–6.8 lakh</td>
+          <td>7.5 ECTS</td>
+        </tr>
+        <tr data-low="680000" data-high="950000">
+          <td><a href="#ucl">UCL Machine Learning</a></td>
+          <td>London, UK</td>
+          <td class="num">6,80,000</td>
+          <td class="num">₹6.8–9.5 lakh</td>
+          <td>7.5 ECTS / 4 US</td>
+        </tr>
+        <tr data-low="730000" data-high="980000">
+          <td><a href="#lse">LSE ME324</a></td>
+          <td>London, UK</td>
+          <td class="num">7,30,000</td>
+          <td class="num">₹7.3–9.8 lakh</td>
+          <td>7.5 ECTS / 3–4 US</td>
+        </tr>
+        <tr data-low="860000" data-high="990000">
+          <td><a href="#ucla">UCLA Summer Sessions</a></td>
+          <td>Los Angeles, US</td>
+          <td class="num">8,60,000</td>
+          <td class="num">₹8.6–9.9 lakh</td>
+          <td>6 units</td>
+        </tr>
+        <tr data-low="1050000" data-high="1150000">
+          <td><a href="#berkeley">UC Berkeley</a></td>
+          <td>Berkeley, US</td>
+          <td class="num">10,50,000</td>
+          <td class="num">₹10.5–11.5 lakh</td>
+          <td>6 units</td>
+        </tr>
+        <tr data-low="1070000" data-high="1150000">
+          <td><a href="#imperial">Imperial DS &amp; AI</a></td>
+          <td>London, UK</td>
+          <td class="num">10,70,000</td>
+          <td class="num">₹10.7–11.5 lakh</td>
+          <td>None</td>
+        </tr>
+        <tr data-low="1620000" data-high="1720000">
+          <td><a href="#harvard">Harvard Summer School</a></td>
+          <td>Cambridge, US</td>
+          <td class="num">16,20,000</td>
+          <td class="num">₹16.2–17.2 lakh</td>
+          <td>8 credits</td>
+        </tr>
+        <tr data-low="1920000" data-high="2320000">
+          <td><a href="#stanford">Stanford Summer Session</a></td>
+          <td>Stanford, US</td>
+          <td class="num">19,20,000</td>
+          <td class="num">₹19.2–23.2 lakh</td>
+          <td>8 units</td>
+        </tr>
+        <tr data-low="2130000" data-high="2300000">
+          <td><a href="#columbia">Columbia Summer Session</a></td>
+          <td>New York, US</td>
+          <td class="num">21,30,000</td>
+          <td class="num">₹21.3–23.0 lakh</td>
+          <td>6 credits</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="grid-2" style="margin-top:1.5rem">
+  <div class="box rates" id="rates">
+    <h2 style="margin-top:0">Exchange rates, 3 Dec 2026</h2>
+    <p>Mid-market from exchangerate-api.com, last update 00:02 UTC (5:32 AM IST).</p>
+    <dl>
+      <dt>1 USD = ₹93.08</dt>
+      <dd>Used for tuition, housing and the SEVIS fee.</dd>
+      <dt>1 GBP = ₹121.14</dt>
+      <dd>Used for UK course, housing and meal estimates.</dd>
+      <dt>1 EUR = ₹100.97</dt>
+      <dd>Used for the LMU Munich fees.</dd>
+      <dt>US consular rate: 1 USD = ₹98</dt>
+      <dd>Official Mission India rate for the $185 MRV visa fee, effective 25 May 2026; may change when he pays.</dd>
+      <dt>UK Standard Visitor = ₹16,954</dt>
+      <dd>Official Home Office amount for India (£135). IHS does not apply.</dd>
+      <dt>Schengen = €90 / ₹9,500</dt>
+      <dd>German Missions in India, 17 Nov 2026, plus a VFS charge of ₹1,933.</dd>
+    </dl>
+  </div>
+  <div class="box">
+    <h2 style="margin-top:0">How to read the figures</h2>
+    <div class="legend">
+      <span class="tag off">Official</span>
+      <span class="tag est">Estimate</span>
+      <span class="tag y26">2026 price</span>
+    </div>
+    <p>US programmes assume an F-1 visa (SEVIS $350 + MRV $185, about <strong>₹52,700–55,700</strong> with extras). UK programmes use a Standard Visitor visa, about <strong>₹17,500–19,000</strong>. LMU uses a Schengen visa, about <strong>₹13,400–17,400</strong> including insurance.</p>
+    <p>Flight ranges are 2026 summer economy returns from Delhi, not booked 2027 tickets. “Other” is books, local transport, insurance and a small buffer, unless the card says otherwise.</p>
+  </div>
+</section>
+
+<h2>Programme cards</h2>
+<div class="cards">
+
+<article class="card" id="oxml-online">
+  <header class="ch">
+    <h3><a href="https://www.oxfordml.school/2027">OxML online</a></h3>
+    <p class="where">Online · Oxford Machine Learning School</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>Not a university course</dd></div>
+    <div><dt>Dates</dt><dd>Foundation Models in June; later tracks also have an online seat</dd></div>
+    <div><dt>Deadline</dt><dd>Registration open; no published cutoff</dd></div>
+    <div><dt>Credits</dt><dd>None</dd></div>
+  </dl>
+  <div class="notes"><p>Official student fee £200, standard £400, “excluding VAT where it applies.” No visa, flight, housing or meals.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (£200 student to £400 + possible VAT)</td><td class="num">24,228–58,100</td><td><span class="tag off">Official</span> fee; VAT unconfirmed</td></tr>
+        <tr><td>Housing</td><td class="num">—</td><td>Not needed</td></tr>
+        <tr><td>Meals</td><td class="num">—</td><td>Not needed</td></tr>
+        <tr><td>Visa</td><td class="num">—</td><td>Not needed</td></tr>
+        <tr><td>Flights</td><td class="num">—</td><td>Not needed</td></tr>
+        <tr><td>Other</td><td class="num">Incidental only</td><td><span class="tag est">Est.</span> internet / misc on top</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹0.24–0.60 lakh</strong></p>
+</article>
+
+<article class="card" id="oxml-oxford">
+  <header class="ch">
+    <h3><a href="https://www.oxfordml.school/2027">OxML in person</a></h3>
+    <p class="where">Oxford, United Kingdom</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>Not a university course</dd></div>
+    <div><dt>Dates</dt><dd>10–15 Aug 2027, depending on track (3 taught days)</dd></div>
+    <div><dt>Deadline</dt><dd>Registration open; no published cutoff</dd></div>
+    <div><dt>Credits</dt><dd>None</dd></div>
+  </dl>
+  <div class="notes"><p>Frontier AI or Biomedical AI. Official in-person fee £550 (student) or £1,100, excluding VAT where it applies. Housing is not included — budget 4 nights plus a Heathrow–Oxford coach. Travel dominates a 3-day course because the Delhi–London flight is still a full return.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (£550–1,100, plus £0–220 VAT risk)</td><td class="num">66,627–1,59,900</td><td><span class="tag off">Official</span> fee; VAT unconfirmed</td></tr>
+        <tr><td>Housing (4 nights, £100–200/night)</td><td class="num">48,500–96,900</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Meals (4 days × £25–40)</td><td class="num">12,100–19,400</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Visa (UK Standard Visitor)</td><td class="num">17,500–19,000</td><td><span class="tag off">Official</span> + <span class="tag est">est.</span> extras</td></tr>
+        <tr><td>Flights (DEL–LHR return)</td><td class="num">55,000–1,10,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Other (coach, local, insurance, misc)</td><td class="num">12,200–26,300</td><td><span class="tag est">Est.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹2.1–4.3 lakh</strong></p>
+</article>
+
+<article class="card" id="lmu">
+  <header class="ch">
+    <h3><a href="https://www.ai-misu.de/en/">LMU Munich MISU, AI &amp; ML</a></h3>
+    <p class="where">Munich, Germany</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>LMU is a strong German university; this course is not a CS-rank selling point</dd></div>
+    <div><dt>Dates</dt><dd>26 Jul–12 Aug 2027 (1 week online, 2 weeks in Munich)</dd></div>
+    <div><dt>Deadline</dt><dd>Early bird 1 Mar; regular 1 May</dd></div>
+    <div><dt>Credits</dt><dd>6 ECTS</dd></div>
+  </dl>
+  <div class="notes"><p>Beginner-level and finance-focused, so weaker for a CS master’s file. Cheapest in-person paid option with ECTS. Official tuition €1,150, registration €150 early bird / €300 regular, housing €395–475. Meals not included. Schengen short-stay visa.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (tuition + registration)</td><td class="num">1,31,262–1,46,407</td><td><span class="tag off">Official</span></td></tr>
+        <tr><td>Housing</td><td class="num">39,883–47,961</td><td><span class="tag off">Official</span></td></tr>
+        <tr><td>Meals (~18 days × €18–30)</td><td class="num">32,700–54,500</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Visa + VFS (+ small misc)</td><td class="num">11,933–13,433</td><td><span class="tag off">Official</span> + <span class="tag est">est.</span> misc</td></tr>
+        <tr><td>Flights (DEL–MUC return)</td><td class="num">55,000–1,05,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Other (books, Schengen insurance, local, misc)</td><td class="num">14,500–33,100</td><td><span class="tag est">Est.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹2.9–4.0 lakh</strong></p>
+</article>
+
+<article class="card" id="kcl">
+  <header class="ch">
+    <h3><a href="https://www.kcl.ac.uk/summer/courses/undergraduate-artificial-intelligence-foundations-applications">King’s College London — AI: Foundations &amp; Applications</a></h3>
+    <p class="where">London, United Kingdom</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>46 <span class="tag est">Secondary</span></dd></div>
+    <div><dt>Dates</dt><dd>19–30 Jul 2027</dd></div>
+    <div><dt>Deadline</dt><dd>Early bird 30 Jan, 5:29 AM IST; final 14 May</dd></div>
+    <div><dt>Credits</dt><dd>7.5 ECTS</dd></div>
+  </dl>
+  <div class="notes"><p>India 2:1 equivalent is 60%; C1 English required. Official early-bird residential package is £3,590 (tuition + housing); regular £3,690; plus a £65 application fee. Tuition-only is £2,550 / £2,650, so the housing slice of the package is £1,040. Meals are not included. Best-value UK credit course on this list.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (tuition £2,550–2,650 + £65 application)</td><td class="num">3,16,781–3,28,895</td><td><span class="tag off">Official</span></td></tr>
+        <tr><td>Housing (package minus tuition-only, £1,040)</td><td class="num">1,25,986</td><td><span class="tag off">Official</span></td></tr>
+        <tr><td>Meals (14 days × £20–32)</td><td class="num">33,900–54,300</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Visa (UK Standard Visitor)</td><td class="num">17,500–19,000</td><td><span class="tag off">Official</span> + <span class="tag est">est.</span> extras</td></tr>
+        <tr><td>Flights (DEL–LHR return)</td><td class="num">55,000–1,10,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Other (books, local, insurance, misc)</td><td class="num">20,300–43,700</td><td><span class="tag est">Est.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹5.7–6.8 lakh</strong> <span style="font-weight:500;font-size:.95rem">(early bird at the low end)</span></p>
+</article>
+
+<article class="card" id="ucl">
+  <header class="ch">
+    <h3><a href="https://www.ucl.ac.uk/prospective-students/summer-school/modules/machine-learning">UCL Summer School — Machine Learning</a></h3>
+    <p class="where">London, United Kingdom</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>20</dd></div>
+    <div><dt>Dates</dt><dd>Session One, 28 Jun–16 Jul 2027</dd></div>
+    <div><dt>Deadline</dt><dd>2 Jun; free to apply before 1 Mar, else £60</dd></div>
+    <div><dt>Credits</dt><dd>4 US / 7.5 ECTS, Level 2</dd></div>
+  </dl>
+  <div class="notes"><p>Official tuition £3,100. IELTS 6.5. Housing for a 21-night session was listed at £1,365–£2,646 on UCL’s accommodation pages (re-check before booking). Residences are typically self-catered. The spread is mostly housing and the flight. Application-deadline detail came from search; the how-to-apply page was blocked.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (£3,100 + £0–60 application)</td><td class="num">3,75,534–3,82,802</td><td><span class="tag off">Official</span></td></tr>
+        <tr><td>Housing (£1,365–2,646)</td><td class="num">1,65,356–3,20,536</td><td><span class="tag off">Official</span> list, re-check</td></tr>
+        <tr><td>Meals (~19 days × £20–32)</td><td class="num">46,000–74,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Visa (UK Standard Visitor)</td><td class="num">17,500–19,000</td><td><span class="tag off">Official</span> + <span class="tag est">est.</span> extras</td></tr>
+        <tr><td>Flights (DEL–LHR return)</td><td class="num">55,000–1,10,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Other (books, TfL, insurance, misc)</td><td class="num">20,300–44,900</td><td><span class="tag est">Est.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹6.8–9.5 lakh</strong></p>
+</article>
+
+<article class="card" id="lse">
+  <header class="ch">
+    <h3><a href="https://www.lse.ac.uk/study-at-lse/summer-schools/summer-school/courses/research-methods/me324">LSE ME324 — AI &amp; Deep Learning</a></h3>
+    <p class="where">London, United Kingdom</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>Not ranked in CS; strong social-science / data brand</dd></div>
+    <div><dt>Dates</dt><dd>26 Jul–13 Aug 2027</dd></div>
+    <div><dt>Deadline</dt><dd>Rolling, first come first served</dd></div>
+    <div><dt>Credits</dt><dd>3–4 US / 7.5 ECTS typical</dd></div>
+  </dl>
+  <div class="notes"><p>Official student rate £3,480 plus a £65 application fee. Official 2027 halls, 20 nights: about £1,360 (e.g. High Holborn or Butler’s Wharf, shared bathroom) up to about £2,457. Some halls include weekday breakfast.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (£3,480 + £65 application)</td><td class="num">4,29,441</td><td><span class="tag off">Official</span> student rate</td></tr>
+        <tr><td>Housing (£1,360–2,457)</td><td class="num">1,64,750–2,97,641</td><td><span class="tag off">Official</span> 2027</td></tr>
+        <tr><td>Meals (20 days × £18–32)</td><td class="num">43,600–77,500</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Visa (UK Standard Visitor)</td><td class="num">17,500–19,000</td><td><span class="tag off">Official</span> + <span class="tag est">est.</span> extras</td></tr>
+        <tr><td>Flights (DEL–LHR return)</td><td class="num">55,000–1,10,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Other (books, local, insurance, misc)</td><td class="num">20,300–44,900</td><td><span class="tag est">Est.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹7.3–9.8 lakh</strong></p>
+</article>
+
+<article class="card" id="ucla">
+  <header class="ch">
+    <h3><a href="https://summer.ucla.edu/international-student-info/">UCLA Summer Sessions</a></h3>
+    <p class="where">Los Angeles, California, United States</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>19</dd></div>
+    <div><dt>Dates</dt><dd>6-week Session A (typical start late June)</dd></div>
+    <div><dt>Deadline</dt><dd>Registration opens 17 Feb; I-20 by 1 May for courses starting before August</dd></div>
+    <div><dt>Credits</dt><dd>6 units (F-1 load for a 6-week session)</dd></div>
+  </dl>
+  <div class="notes"><p>Visiting rate listed around $420/unit plus $350 registration and I-20 add-ons (about $4,006 all-in for 6 units) — confirm on UCLA’s fee calculator. Housing 2026 official: 6-week deluxe triple with 14 meals/week, $2,869.20. 2027 housing not posted. Extra meals beyond the 14-a-week plan are estimated.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (tuition + campus / I-20 fees, ~$4,006)</td><td class="num">3,72,878</td><td><span class="tag off">Listed 2027</span> — confirm calculator</td></tr>
+        <tr><td>Housing (14 meals/week included)</td><td class="num">2,67,065</td><td><span class="tag y26">2026 official</span></td></tr>
+        <tr><td>Extra meals (beyond 14/week)</td><td class="num">47,000–70,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Visa (US F-1)</td><td class="num">52,700–55,700</td><td><span class="tag off">Official</span> + <span class="tag est">est.</span> extras</td></tr>
+        <tr><td>Flights (DEL–LAX return)</td><td class="num">90,000–1,50,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Other (books, local, trip insurance, misc)</td><td class="num">31,400–72,000</td><td><span class="tag est">Est.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹8.6–9.9 lakh</strong></p>
+</article>
+
+<article class="card" id="berkeley">
+  <header class="ch">
+    <h3><a href="https://summer.berkeley.edu/tuition-and-fees">UC Berkeley Summer Sessions</a></h3>
+    <p class="where">Berkeley, California, United States</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>6</dd></div>
+    <div><dt>Dates</dt><dd>Session C, 21 Jun–13 Aug 2027</dd></div>
+    <div><dt>Deadline</dt><dd>I-20 deadline 12 May</dd></div>
+    <div><dt>Credits</dt><dd>6 units (I-20 minimum for Session C)</dd></div>
+  </dl>
+  <div class="notes"><p>Official 2027 tuition $660/unit plus $500 international service, $600 registration, $76 document and $25 application ($5,161). A 4-unit load would save about ₹1.23 lakh but would not meet the I-20 minimum. Housing 2026 official: Session C double residence hall $4,230, meals included; 2027 rates in February. CS 189 Machine Learning needs MATH 53/54 and CS 70.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (tuition + mandatory fees, $5,161)</td><td class="num">4,80,386</td><td><span class="tag off">Official 2027</span></td></tr>
+        <tr><td>Housing (meals included, $4,230)</td><td class="num">3,93,728</td><td><span class="tag y26">2026 official</span></td></tr>
+        <tr><td>Meals</td><td class="num">Included</td><td>In the hall rate</td></tr>
+        <tr><td>Visa (US F-1)</td><td class="num">52,700–55,700</td><td><span class="tag off">Official</span> + <span class="tag est">est.</span> extras</td></tr>
+        <tr><td>Flights (DEL–SFO/OAK return)</td><td class="num">90,000–1,50,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Other (optional linen, books, local, insurance, misc)</td><td class="num">28,900–68,585</td><td><span class="tag est">Est.</span> + optional 2026 linen</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹10.5–11.5 lakh</strong></p>
+</article>
+
+<article class="card" id="imperial">
+  <header class="ch">
+    <h3><a href="https://www.imperial.ac.uk/lifelong-learning/courses/data-science-and-ai-summer-school/">Imperial Global Summer School — Data Science &amp; AI</a></h3>
+    <p class="where">London, United Kingdom</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>12</dd></div>
+    <div><dt>Dates</dt><dd>26 Jul–6 Aug 2027 (also a 28 Jun–9 Jul run)</dd></div>
+    <div><dt>Deadline</dt><dd>Applications open January</dd></div>
+    <div><dt>Credits</dt><dd>None</dd></div>
+  </dl>
+  <div class="notes"><p>The course page lists £8,150 for 2027; the Fees overview still says the 2027 fee will be available shortly (2026 was £7,695). Re-check before paying. The fee includes tuition, materials, on-campus housing, three meals a day, the social programme and Heathrow meet-and-greet. Not included: flights, visa, insurance, spending money, laundry and snacks. Poor credit value — the all-in total is close to mid-range UCL only because board is already in the fee.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (programme fee £8,150)</td><td class="num">9,87,291</td><td><span class="tag off">Official</span> course page</td></tr>
+        <tr><td>Housing</td><td class="num">Included</td><td>In the programme fee</td></tr>
+        <tr><td>Meals (three a day)</td><td class="num">Included</td><td>In the programme fee</td></tr>
+        <tr><td>Visa (UK Standard Visitor)</td><td class="num">17,500–19,000</td><td><span class="tag off">Official</span> + <span class="tag est">est.</span> extras</td></tr>
+        <tr><td>Flights (DEL–LHR return)</td><td class="num">55,000–1,10,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Other (extra local, insurance, laundry, snacks)</td><td class="num">13,000–38,200</td><td><span class="tag est">Est.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹10.7–11.5 lakh</strong></p>
+</article>
+
+<article class="card" id="harvard">
+  <header class="ch">
+    <h3><a href="https://summer.harvard.edu/adult-college-students/visiting-college-students/">Harvard Summer School</a></h3>
+    <p class="where">Cambridge, Massachusetts, United States</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>7</dd></div>
+    <div><dt>Dates</dt><dd>2026 7-week session was 22 Jun–7 Aug; 2027 dates not posted</dd></div>
+    <div><dt>Deadline</dt><dd>Register only, no application; 2027 calendar not posted</dd></div>
+    <div><dt>Credits</dt><dd>8 credits (I-20 needs two 4-credit courses in the 7-week term)</dd></div>
+  </dl>
+  <div class="notes"><p>2026 official: $3,980 per 4-credit course; 7-week room and meal plan $7,575. A single 4-credit 7-week course would not support an F-1. A 4-credit-only budget would be about ₹3.7 lakh lower, but that is not a realistic visa path for the 7-week term.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (8 credits, $7,960)</td><td class="num">7,40,917</td><td><span class="tag y26">2026 official</span></td></tr>
+        <tr><td>Housing (7-week room + meal plan, $7,575)</td><td class="num">7,05,081</td><td><span class="tag y26">2026 official</span></td></tr>
+        <tr><td>Meals</td><td class="num">Included</td><td>In the room-and-meal plan</td></tr>
+        <tr><td>Visa (US F-1)</td><td class="num">52,700–55,700</td><td><span class="tag off">Official</span> + <span class="tag est">est.</span> extras</td></tr>
+        <tr><td>Flights (DEL–BOS return)</td><td class="num">80,000–1,40,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Other (books, local, insurance, misc)</td><td class="num">38,800–77,600</td><td><span class="tag est">Est.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹16.2–17.2 lakh</strong> <span style="font-weight:500;font-size:.95rem">(8 credits, 2026 prices)</span></p>
+</article>
+
+<article class="card" id="stanford">
+  <header class="ch">
+    <h3><a href="https://summer.stanford.edu/applying/dates-and-deadlines">Stanford Summer Session</a></h3>
+    <p class="where">Stanford, California, United States</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>2</dd></div>
+    <div><dt>Dates</dt><dd>21 Jun–12 Aug 2027</dd></div>
+    <div><dt>Deadline</dt><dd>Early decision 15 Dec, 10:30 AM IST; regular 21 Jan, 10:30 AM IST; I-20 by 26 Apr</dd></div>
+    <div><dt>Credits</dt><dd>8 units (residential / I-20 minimum)</dd></div>
+  </dl>
+  <div class="notes"><p>Official residential package “starts at” $18,771 and already includes 8-unit tuition ($1,505/unit), application and program fees, Campus Health, the $250 document fee, housing and meals. Cardinal Care health insurance ($2,936) is added automatically and can be waived with comparable cover (19 May–15 Jun 2027). The low total waives Cardinal Care and uses cheaper flights; the high total keeps it. 2026 offered CS 229 Machine Learning; 2027 courses are posted in early February.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (tuition 8 × $1,505 = $12,040)</td><td class="num">11,20,683</td><td><span class="tag off">Official 2027</span></td></tr>
+        <tr><td>Housing + meals + mandatory fees (rest of the $18,771 package)</td><td class="num">6,26,522</td><td><span class="tag off">Official 2027</span> bundled; no official housing/meal split</td></tr>
+        <tr><td>Meals</td><td class="num">Included</td><td>In the official package</td></tr>
+        <tr><td>Visa (US F-1)</td><td class="num">52,700–55,700</td><td><span class="tag off">Official</span> + <span class="tag est">est.</span> extras</td></tr>
+        <tr><td>Flights (DEL–SFO/SJC return)</td><td class="num">90,000–1,50,000</td><td><span class="tag est">Est.</span> (2026 Jun/Jul ads around ₹1.12 lakh)</td></tr>
+        <tr><td>Other (Cardinal Care ₹0–2,73,283, books, local, insurance, misc)</td><td class="num">32,000–3,65,823</td><td><span class="tag off">Official</span> insurance, waivable; rest <span class="tag est">est.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹19.2–23.2 lakh</strong></p>
+</article>
+
+<article class="card" id="columbia">
+  <header class="ch">
+    <h3><a href="https://summer.sps.columbia.edu/visiting-student-admissions/dates-and-deadlines">Columbia Summer Session</a></h3>
+    <p class="where">New York, United States</p>
+  </header>
+  <dl class="facts">
+    <div><dt>QS CS 2026</dt><dd>=22</dd></div>
+    <div><dt>Dates</dt><dd>Session A 24 May–2 Jul or Session B 5 Jul–13 Aug 2027</dd></div>
+    <div><dt>Deadline</dt><dd>Priority / $95 fee waived 15 Jan; suggested international 20 Mar (A) or 1 May (B)</dd></div>
+    <div><dt>Credits</dt><dd>6 credits in one session (typical F-1 load)</dd></div>
+  </dl>
+  <div class="notes"><p>The most expensive option, almost entirely because of tuition. 2027 tuition is not posted; 2026 was $2,672/credit. Housing 2026 official $3,638/session, no meal plan. International Services Charge $175/term appeared on Columbia’s 2026 visiting tuition page; confirm for 2027. 2026 offered COMS W4771 Machine Learning and W4701 AI.</p></div>
+  <div class="table-wrap">
+    <table class="cost">
+      <thead><tr><th>Item</th><th>INR</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Course (6 × $2,672 tuition, $0–95 application, $175 international services)</td><td class="num">15,08,548–15,17,391</td><td><span class="tag y26">2026 official</span> tuition; application <span class="tag off">official</span></td></tr>
+        <tr><td>Housing ($3,638)</td><td class="num">3,38,625</td><td><span class="tag y26">2026 official</span></td></tr>
+        <tr><td>Meals (~40 days × $30–45)</td><td class="num">1,12,000–1,68,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Visa (US F-1)</td><td class="num">52,700–55,700</td><td><span class="tag off">Official</span> + <span class="tag est">est.</span> extras</td></tr>
+        <tr><td>Flights (DEL–JFK/EWR return)</td><td class="num">80,000–1,40,000</td><td><span class="tag est">Est.</span></td></tr>
+        <tr><td>Other (books, local, insurance, misc)</td><td class="num">42,800–77,600</td><td><span class="tag est">Est.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="total">All-in total: <strong>₹21.3–23.0 lakh</strong> <span style="font-weight:500;font-size:.95rem">(one session)</span></p>
+</article>
+
+</div>
+
+<section class="box caveats" id="caveats" style="margin-top:1.75rem">
+  <h2 style="margin-top:0">Caveats</h2>
+  <ul>
+    <li>2027 tuition is unposted for Columbia and Harvard; 2027 housing is unposted for Columbia, Berkeley, UCLA and Harvard. Those lines use official 2026 figures and will move.</li>
+    <li>UCLA’s $420/unit and I-20 add-on fees should be re-checked on the fee calculator before budgeting.</li>
+    <li>UCL housing figures came from UCL’s accommodation pages; the page itself blocked or timed out on a later pass, so re-check before booking.</li>
+    <li>Imperial’s Fees overview is not yet updated for 2027; the £8,150 figure is from the official course page.</li>
+    <li>Flight ranges are 2026 summer economy observations, not booked 2027 tickets. Fares can clear the top of the range in peak weeks.</li>
+    <li>Visa rupee amounts (US consular rate, Home Office INR amount, German ₹9,500) can change before he pays.</li>
+    <li>Totals are in today’s rupees (3 Dec 2026 rates) and will also move with forex.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  Prepared for Shubh Somani. Nothing on this page is an application or a booking.
+</footer>
+<script>
+(function () {
+  var table = document.getElementById("summary");
+  if (!table) return;
+  var headers = table.querySelectorAll("th.sortable");
+  headers.forEach(function (th, idx) {
+    th.addEventListener("click", function () {
+      var type = th.getAttribute("data-type");
+      var tbody = table.tBodies[0];
+      var rows = Array.prototype.slice.call(tbody.rows);
+      var next = th.classList.contains("asc") ? "desc" : "asc";
+      headers.forEach(function (h) { h.classList.remove("asc", "desc"); });
+      th.classList.add(next);
+      rows.sort(function (a, b) {
+        var av, bv;
+        if (idx === 2) {
+          av = Number(a.getAttribute("data-low"));
+          bv = Number(b.getAttribute("data-low"));
+        } else if (idx === 3) {
+          av = Number(a.getAttribute("data-low"));
+          bv = Number(b.getAttribute("data-low"));
+        } else {
+          av = a.cells[idx].innerText.trim().toLowerCase();
+          bv = b.cells[idx].innerText.trim().toLowerCase();
+        }
+        if (av < bv) return next === "asc" ? -1 : 1;
+        if (av > bv) return next === "asc" ? 1 : -1;
+        return 0;
+      });
+      rows.forEach(function (r) { tbody.appendChild(r); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
